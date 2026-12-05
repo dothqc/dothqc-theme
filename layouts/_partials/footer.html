@@ -1,0 +1,24 @@
+<footer class="site-footer">
+  <div class="container site-footer-inner">
+    <div class="site-footer-copy">
+      <span class="tabular-nums">&copy; {{ now.Year }}</span> {{ site.Params.author | default site.Title }}
+      {{- if site.Params.showThemeCredit }}
+      <span class="site-footer-credit">· <a href="https://github.com/dothqc/dothqc-theme" target="_blank" rel="noopener noreferrer">dothqc</a> theme</span>
+      {{- end }}
+    </div>
+
+    <div class="site-footer-links">
+      {{- with site.Params.social.github }}
+      <a href="{{ . }}" target="_blank" rel="me noopener noreferrer">GitHub</a>
+      {{- end }}
+      {{- with site.Params.social.email }}
+      <a href="{{ . }}">Email</a>
+      {{- end }}
+      {{- if ne site.Params.social.rss false }}
+        {{- with site.Home.OutputFormats.Get "rss" }}
+        <a href="{{ .RelPermalink }}">RSS</a>
+        {{- end }}
+      {{- end }}
+    </div>
+  </div>
+</footer>

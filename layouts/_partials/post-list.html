@@ -1,0 +1,36 @@
+{{- $dateFormat := site.Params.dateFormat | default "2006-01-02" -}}
+{{- if . -}}
+<ul class="post-list">
+  {{- range . }}
+  <li class="post-list-item">
+    <article class="post-list-row">
+      {{- if not .Date.IsZero }}
+      <time class="post-list-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format $dateFormat }}</time>
+      {{- end }}
+      <div class="post-list-body">
+        <h2 class="post-list-title">
+          <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        </h2>
+        {{- with .Summary }}
+        <p class="post-list-summary">{{ . | plainify | htmlUnescape }}</p>
+        {{- end }}
+        <div class="post-list-footer">
+          {{- if ne site.Params.showReadingTime false }}
+          <span class="post-list-reading-time">{{ .ReadingTime }} min read</span>
+          {{- end }}
+          {{- with .GetTerms "tags" }}
+          <ul class="tag-list" aria-label="Tags">
+            {{- range . }}
+            <li><a class="tag-pill" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a></li>
+            {{- end }}
+          </ul>
+          {{- end }}
+        </div>
+      </div>
+    </article>
+  </li>
+  {{- end }}
+</ul>
+{{- else -}}
+<p class="page-description">No posts published yet.</p>
+{{- end -}}

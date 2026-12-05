@@ -1,0 +1,22 @@
+name = 'dothqc'
+license = 'MIT'
+licenselink = 'https://github.com/dothqc/dothqc-theme/blob/main/LICENSE'
+description = 'A minimal technical editorial Hugo theme with Omarchy dothqc colors, fluid ASCII side-margin art, KaTeX, and Mermaid.'
+homepage = 'https://github.com/dothqc/dothqc-theme'
+demosite = 'https://luispernia.blog/'
+min_version = '0.146.0'
+tags = ['minimal', 'blog', 'technical', 'editorial', 'dark', 'light', 'katex', 'mermaid', 'rss']
+features = [
+  'dark-light-toggle',
+  'syntax-highlighting',
+  'copy-code-button',
+  'table-of-contents',
+  'katex',
+  'mermaid',
+  'ascii-background',
+  'rss'
+]
+
+[author]
+  name = 'Luis Pernia'
+  homepage = 'https://github.com/dothqc'

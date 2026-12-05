@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale | default "en" }}">
+{{- partial "head.html" . -}}
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  {{- partial "header.html" . -}}
+
+  <main id="main" class="site-main">
+    {{- block "main" . }}{{- end -}}
+  </main>
+
+  {{- partial "footer.html" . -}}
+
+  {{- $js := resources.Get "js/main.js" | minify | fingerprint }}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+
+  {{- if or .Params.mermaid (.Store.Get "hasMermaid") }}
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+
+    const nodes = Array.from(document.querySelectorAll('pre.mermaid'));
+    if (nodes.length > 0) {
+      nodes.forEach((el) => {
+        if (!el.dataset.mermaidSource) {
+          el.dataset.mermaidSource = el.textContent;
+        }
+      });
+
+      const getMermaidConfig = () => {
+        const isLight = document.documentElement.dataset.theme === 'light';
+        return {
+          startOnLoad: false,
+          theme: 'base',
+          securityLevel: 'strict',
+          themeVariables: isLight
+            ? {
+                background: '#ecf2fc',
+                mainBkg: '#e1ebfa',
+                primaryColor: '#e1ebfa',
+                primaryTextColor: '#0b1326',
+                primaryBorderColor: '#236fe9',
+                secondaryColor: '#eef4fd',
+                tertiaryColor: '#f6f9ff',
+                lineColor: '#32476b',
+                nodeBorder: '#236fe9',
+                clusterBkg: '#f6f9ff',
+                clusterBorder: '#9bb8e6',
+                titleColor: '#050912',
+                edgeLabelBackground: '#ecf2fc'
+              }
+            : {
+                background: '#0d1528',
+                mainBkg: '#131d36',
+                primaryColor: '#131d36',
+                primaryTextColor: '#e8f1ff',
+                primaryBorderColor: '#5ca4ff',
+                secondaryColor: '#050912',
+                tertiaryColor: '#080d1a',
+                lineColor: '#96aed6',
+                nodeBorder: '#5ca4ff',
+                clusterBkg: '#080d1a',
+                clusterBorder: '#254d8f',
+                titleColor: '#f2f7ff',
+                edgeLabelBackground: '#0d1528'
+              }
+        };
+      };
+
+      const renderMermaid = async () => {
+        mermaid.initialize(getMermaidConfig());
+        await mermaid.run({ nodes });
+      };
+
+      await renderMermaid();
+
+      document.addEventListener('dothqc:theme-change', async () => {
+        nodes.forEach((el) => {
+          el.removeAttribute('data-processed');
+          el.textContent = el.dataset.mermaidSource || '';
+        });
+        await renderMermaid();
+      });
+    }
+  </script>
+  {{- end }}
+</body>
+</html>

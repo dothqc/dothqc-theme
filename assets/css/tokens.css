@@ -1,0 +1,54 @@
+/* ==========================================================================
+   dothqc design tokens (aligned with Omarchy dothqc theme)
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --content-width: 48rem;
+  --header-height: 3.25rem;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+
+  --color-bg: #080d1a;
+  --color-surface: #0d1528;
+  --color-surface-elevated: #131d36;
+  --color-code-bg: #050912;
+  --color-border: #192848;
+  --color-border-strong: #254d8f;
+  --color-text: #e8f1ff;
+  --color-text-bright: #f2f7ff;
+  --color-text-secondary: #96aed6;
+  --color-text-muted: #677ea8;
+  --color-accent: #5ca4ff;
+  --color-accent-hover: #8ec2ff;
+  --color-accent-subtle: rgba(92, 164, 255, 0.14);
+  --color-code-inline-bg: #131d36;
+  --color-selection: #1d3b72;
+  --color-selection-text: #ffffff;
+
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --color-bg: #f6f9ff;
+  --color-surface: #ecf2fc;
+  --color-surface-elevated: #e1ebfa;
+  --color-code-bg: #eef4fd;
+  --color-border: #d0def5;
+  --color-border-strong: #9bb8e6;
+  --color-text: #0b1326;
+  --color-text-bright: #050912;
+  --color-text-secondary: #32476b;
+  --color-text-muted: #566d96;
+  --color-accent: #236fe9;
+  --color-accent-hover: #1754bd;
+  --color-accent-subtle: rgba(35, 111, 233, 0.10);
+  --color-code-inline-bg: #e7effc;
+  --color-selection: rgba(35, 111, 233, 0.18);
+  --color-selection-text: #050912;
+
+  color-scheme: light;
+}

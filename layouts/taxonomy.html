@@ -1,0 +1,23 @@
+{{ define "main" }}
+<div class="container">
+  <header class="page-header">
+    <h1 class="page-title">{{ .Title }}</h1>
+    <p class="page-description tabular-nums">{{ len .Data.Terms }} {{ if eq (len .Data.Terms) 1 }}tag{{ else }}tags{{ end }} in total.</p>
+  </header>
+
+  {{- if .Data.Terms }}
+  <ul class="tag-cloud">
+    {{- range .Data.Terms.ByCount }}
+    <li>
+      <a class="tag-pill" href="{{ .Page.RelPermalink }}">
+        <span>#{{ .Page.LinkTitle }}</span>
+        <span class="tag-count">{{ .Count }}</span>
+      </a>
+    </li>
+    {{- end }}
+  </ul>
+  {{- else }}
+  <p class="page-description">No tags yet.</p>
+  {{- end }}
+</div>
+{{ end }}

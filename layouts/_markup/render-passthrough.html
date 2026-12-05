@@ -1,0 +1,14 @@
+{{- $mathEnabled := or .Page.Params.math site.Params.math -}}
+{{- if $mathEnabled -}}
+  {{- if eq .Type "block" -}}
+\[{{ .Inner }}\]
+  {{- else -}}
+\({{ .Inner }}\)
+  {{- end -}}
+{{- else -}}
+  {{- if eq .Type "block" -}}
+$${{ .Inner }}$$
+  {{- else -}}
+${{ .Inner }}$
+  {{- end -}}
+{{- end -}}

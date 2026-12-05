@@ -1,0 +1,15 @@
+{{ define "main" }}
+<div class="container">
+  <header class="page-header">
+    <h1 class="page-title">#{{ .Title }}</h1>
+    <p class="page-description">
+      <span class="tabular-nums">{{ len .Pages }}</span> {{ if eq (len .Pages) 1 }}post{{ else }}posts{{ end }}
+      · <a href="{{ "/tags/" | relLangURL }}">All tags</a>
+    </p>
+  </header>
+
+  {{- $paginator := .Paginate .Pages -}}
+  {{- partial "post-list.html" $paginator.Pages -}}
+  {{- partial "pagination.html" $paginator -}}
+</div>
+{{ end }}

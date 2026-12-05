@@ -1,0 +1,18 @@
+{{ define "main" }}
+<div class="container">
+  <section class="not-found">
+    <p class="not-found-code">404 · Not Found</p>
+    <h1 class="not-found-title">Page not found</h1>
+    <p class="not-found-text">The requested path does not exist or may have moved.</p>
+    <div class="not-found-actions">
+      <a href="{{ site.Home.RelPermalink }}">&larr; Home</a>
+      {{- with site.GetPage "/posts" }}
+      <a href="{{ .RelPermalink }}">Posts</a>
+      {{- end }}
+      {{- with site.GetPage "/archive" }}
+      <a href="{{ .RelPermalink }}">Archive</a>
+      {{- end }}
+    </div>
+  </section>
+</div>
+{{ end }}

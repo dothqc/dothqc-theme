@@ -1,0 +1,67 @@
+{{ define "main" }}
+{{- $ascii := site.Params.asciiBg -}}
+{{- $asciiEnabled := true -}}
+{{- if and $ascii (isset $ascii "enable") -}}
+  {{- $asciiEnabled = $ascii.enable -}}
+{{- end -}}
+{{- if $asciiEnabled -}}
+  {{- $imgPath := "dothq.jpeg" -}}
+  {{- with $ascii.image }}{{- $imgPath = . -}}{{- end -}}
+  {{- with resources.Get $imgPath -}}
+    {{- $thumb := .Resize "160x160 jpg q80" -}}
+    <canvas
+      id="home-ascii-bg"
+      class="home-ascii-bg"
+      data-src="data:image/jpeg;base64,{{ $thumb.Content | base64Encode }}"
+      {{- with $ascii.word }} data-word="{{ . }}"{{ end }}
+      {{- with $ascii.cx }} data-cx="{{ . }}"{{ end }}
+      {{- with $ascii.cy }} data-cy="{{ . }}"{{ end }}
+      {{- with $ascii.radius }} data-r="{{ . }}"{{ end }}
+      aria-hidden="true"
+    ></canvas>
+    {{- $asciiJs := resources.Get "js/ascii-bg.js" | minify | fingerprint -}}
+    <script src="{{ $asciiJs.RelPermalink }}" integrity="{{ $asciiJs.Data.Integrity }}" defer></script>
+  {{- end -}}
+{{- end -}}
+<div class="container home-content">
+  <section class="home-intro">
+    <h1>{{ .Title | default site.Title }}</h1>
+    {{- with site.Params.tagline }}
+    <p class="home-intro-tagline">{{ . }}</p>
+    {{- end }}
+    {{- if .Content }}
+    <div class="home-intro-body prose">
+      {{ .Content }}
+    </div>
+    {{- end }}
+    {{- if or site.Params.social.github (ne site.Params.social.rss false) }}
+    <div class="home-links">
+      {{- with site.Params.social.github }}
+      <a href="{{ . }}" target="_blank" rel="me noopener noreferrer">GitHub</a>
+      {{- end }}
+      {{- if ne site.Params.social.rss false }}
+        {{- with site.Home.OutputFormats.Get "rss" }}
+        <a href="{{ .RelPermalink }}">RSS Feed</a>
+        {{- end }}
+      {{- end }}
+    </div>
+    {{- end }}
+  </section>
+
+  {{- $mainSections := site.Params.mainSections | default (slice "posts") -}}
+  {{- $limit := site.Params.recentPostsCount | default 8 -}}
+  {{- $posts := where site.RegularPages "Section" "in" $mainSections -}}
+  {{- $recent := first $limit $posts -}}
+
+  <section aria-labelledby="recent-posts-heading">
+    <div class="section-heading-row">
+      <h2 id="recent-posts-heading" class="section-heading">Recent Writing</h2>
+      {{- with site.GetPage "/posts" }}
+      <a class="section-more-link" href="{{ .RelPermalink }}">All posts &rarr;</a>
+      {{- end }}
+    </div>
+
+    {{- partial "post-list.html" $recent -}}
+  </section>
+</div>
+{{ end }}

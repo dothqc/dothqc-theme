@@ -1,0 +1,57 @@
+{{ define "main" }}
+{{- $mainSections := site.Params.mainSections | default (slice "posts") -}}
+{{- $isPost := in $mainSections .Section -}}
+{{- $hasToc := and (ne .Params.toc false) (or .Params.toc (ne site.Params.toc false)) (in .TableOfContents "<li>") -}}
+
+<div class="article-layout{{ if $hasToc }} has-toc{{ end }}">
+  <article class="article-column">
+    <header class="article-header">
+      <h1 class="article-title">{{ .Title }}</h1>
+      {{- with .Params.summary }}
+      <p class="article-summary">{{ . }}</p>
+      {{- end }}
+
+      {{- if $isPost }}
+        {{- partial "post-meta.html" . -}}
+        {{- with .GetTerms "tags" }}
+        <ul class="tag-list article-tags" aria-label="Tags">
+          {{- range . }}
+          <li><a class="tag-pill" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a></li>
+          {{- end }}
+        </ul>
+        {{- end }}
+      {{- end }}
+    </header>
+
+    {{- if $hasToc }}
+      {{- partial "toc.html" (dict "page" . "variant" "inline") -}}
+    {{- end }}
+
+    <div class="prose">
+      {{ .Content }}
+    </div>
+
+    {{- if and $isPost (or .PrevInSection .NextInSection) }}
+    <nav class="post-nav" aria-label="Post navigation">
+      {{- with .PrevInSection }}
+      <a class="post-nav-item post-nav-item--prev" href="{{ .RelPermalink }}">
+        <span class="post-nav-label">&larr; Older</span>
+        <span class="post-nav-title">{{ .Title }}</span>
+      </a>
+      {{- end }}
+
+      {{- with .NextInSection }}
+      <a class="post-nav-item post-nav-item--next" href="{{ .RelPermalink }}">
+        <span class="post-nav-label">Newer &rarr;</span>
+        <span class="post-nav-title">{{ .Title }}</span>
+      </a>
+      {{- end }}
+    </nav>
+    {{- end }}
+  </article>
+
+  {{- if $hasToc }}
+    {{- partial "toc.html" (dict "page" . "variant" "rail") -}}
+  {{- end }}
+</div>
+{{ end }}
