@@ -1,0 +1,17 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.1.0] - 2026-12-05
+
+### Added
+- Initial release of the `dothqc` Hugo theme using modern `v0.146.0+` layout paths (`layouts/*.html`, `layouts/_partials/`, `layouts/_markup/`).
+- Omarchy `dothqc` dark color tokens (`#080d1a` / `#5ca4ff`) with an ice-navy light theme companion (`#f6f9ff` / `#236fe9`) and zero-FOUC theme toggle.
+- Native dual-theme Chroma syntax highlighting (`syntax.css`), code block language header, and copy-code button.
+- Responsive Table of Contents (collapsible inline `<details>` on narrow screens, sticky right rail with scrollspy on `>= 1280px`).
+- Opt-in per-post KaTeX math (`math: true`) via Goldmark passthrough and Mermaid v11 diagrams (` ```mermaid ` / `mermaid: true`) with live theme switching.
+- Optional fluid ASCII side-margin canvas background (`[params.asciiBg]`) with `prefers-reduced-motion` and tab-visibility throttling.
+- Yearly archive template, tags taxonomy pages, RSS 2.0 feed, 404 page, SVG favicon, documentation (`docs/`), `exampleSite/`, and GitHub Actions CI.
