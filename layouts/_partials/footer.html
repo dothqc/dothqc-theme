@@ -2,6 +2,15 @@
   <div class="container site-footer-inner">
     <div class="site-footer-copy">
       <span class="tabular-nums">&copy; {{ now.Year }}</span> {{ site.Params.author | default site.Title }}
+      {{- with site.Params.license }}
+      <span class="site-footer-license">·
+        {{- if .url }}
+        <a href="{{ .url }}" target="_blank" rel="license noopener noreferrer">{{ .name }}</a>
+        {{- else }}
+        {{ .name }}
+        {{- end -}}
+      </span>
+      {{- end }}
       {{- if site.Params.showThemeCredit }}
       <span class="site-footer-credit">· <a href="https://github.com/dothqc/dothqc-theme" target="_blank" rel="noopener noreferrer">dothqc</a> theme</span>
       {{- end }}

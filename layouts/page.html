@@ -31,6 +31,19 @@
       {{ .Content }}
     </div>
 
+    {{- if and $isPost site.Params.license (ne .Params.license false) }}
+    <aside class="post-license" aria-label="Content license">
+      <p>
+        {{- site.Params.license.text | default "Except where otherwise noted, content on this site is licensed under" }}
+        {{- if site.Params.license.url }}
+        <a href="{{ site.Params.license.url }}" target="_blank" rel="license noopener noreferrer">{{ site.Params.license.name }}</a>.
+        {{- else }}
+        <span>{{ site.Params.license.name }}</span>.
+        {{- end }}
+      </p>
+    </aside>
+    {{- end }}
+
     {{- if and $isPost (or .PrevInSection .NextInSection) }}
     <nav class="post-nav" aria-label="Post navigation">
       {{- with .PrevInSection }}

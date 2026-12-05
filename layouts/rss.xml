@@ -24,6 +24,9 @@
     {{- with site.Params.author }}
     <author>{{ . }}</author>
     {{- end }}
+    {{- with site.Params.license.name }}
+    <copyright>&copy; {{ now.Year }} {{ site.Params.author | default site.Title }} — {{ . }}</copyright>
+    {{- end }}
     {{- if not .Date.IsZero }}
     <lastBuildDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>
     {{- end }}

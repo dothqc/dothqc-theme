@@ -407,6 +407,34 @@
   margin-left: 0;
 }
 
+/* Post License */
+.post-license {
+  margin-top: 2rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.post-license p {
+  margin: 0;
+}
+
+.post-license a {
+  font-family: var(--font-mono);
+  color: var(--color-text-secondary);
+}
+
+.post-license a:hover {
+  color: var(--color-accent);
+}
+
+.post-license + .post-nav {
+  margin-top: 1.15rem;
+  padding-top: 0;
+  border-top: none;
+}
+
 /* Prev / Next Post Navigation */
 .post-nav {
   margin-top: 2rem;

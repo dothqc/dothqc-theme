@@ -65,6 +65,19 @@ theme = 'dothqc'
     github = 'https://github.com/dothqc'
     email = 'mailto:you@example.org'
     rss = true
+
+### Content License (`[params.license]`)
+
+Display a Creative Commons (or custom) license notice at the bottom of posts, in the site footer, and in the RSS `<copyright>` element:
+
+```toml
+  [params.license]
+    name = 'CC BY-SA 4.0'
+    url = 'https://creativecommons.org/licenses/by-sa/4.0/'
+    text = 'Except where otherwise noted, content on this site is licensed under'
+```
+
+Set `license: false` in an individual post's front matter to suppress the notice for that post.
 ```
 
 ### Fluid ASCII Background (`[params.asciiBg]`)
