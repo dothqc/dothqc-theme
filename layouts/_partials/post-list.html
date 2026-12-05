@@ -14,18 +14,23 @@
         {{- with .Summary }}
         <p class="post-list-summary">{{ . | plainify | htmlUnescape }}</p>
         {{- end }}
+        {{- $showReadingTime := ne site.Params.showReadingTime false -}}
+        {{- $showTags := ne site.Params.showTags false -}}
+        {{- $tags := .GetTerms "tags" -}}
+        {{- if or $showReadingTime (and $showTags $tags) }}
         <div class="post-list-footer">
-          {{- if ne site.Params.showReadingTime false }}
+          {{- if $showReadingTime }}
           <span class="post-list-reading-time">{{ .ReadingTime }} min read</span>
           {{- end }}
-          {{- with .GetTerms "tags" }}
+          {{- if and $showTags $tags }}
           <ul class="tag-list" aria-label="Tags">
-            {{- range . }}
+            {{- range $tags }}
             <li><a class="tag-pill" href="{{ .RelPermalink }}">#{{ .LinkTitle | lower }}</a></li>
             {{- end }}
           </ul>
           {{- end }}
         </div>
+        {{- end }}
       </div>
     </article>
   </li>

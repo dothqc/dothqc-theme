@@ -13,12 +13,14 @@
 
       {{- if $isPost }}
         {{- partial "post-meta.html" . -}}
-        {{- with .GetTerms "tags" }}
-        <ul class="tag-list article-tags" aria-label="Tags">
-          {{- range . }}
-          <li><a class="tag-pill" href="{{ .RelPermalink }}">#{{ .LinkTitle | lower }}</a></li>
+        {{- if ne site.Params.showTags false }}
+          {{- with .GetTerms "tags" }}
+          <ul class="tag-list article-tags" aria-label="Tags">
+            {{- range . }}
+            <li><a class="tag-pill" href="{{ .RelPermalink }}">#{{ .LinkTitle | lower }}</a></li>
+            {{- end }}
+          </ul>
           {{- end }}
-        </ul>
         {{- end }}
       {{- end }}
     </header>
