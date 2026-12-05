@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Check theme JavaScript syntax
+        run: node --check assets/js/*.js
+
+      - name: Setup Hugo Extended
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: '0.171.0'
+          extended: true
+
+      - name: Build exampleSite
+        run: |
+          hugo \
+            --source exampleSite \
+            --themesDir ../.. \
+            --theme "$(basename "$PWD")" \
+            --gc \
+            --minify \
+            --cleanDestinationDir \
+            --printPathWarnings \
+            --printUnusedTemplates
+
+      - name: Verify generated outputs
+        run: |
+          test -s exampleSite/public/index.html
+          test -s exampleSite/public/index.xml
+          test -s exampleSite/public/archive/index.html
+          test -s exampleSite/public/tags/index.html
+          test -s exampleSite/public/docs/index.html
+          test -s exampleSite/public/posts/math-and-diagrams/index.html
+          test -s exampleSite/public/404.html
+          test -s exampleSite/public/favicon.svg
