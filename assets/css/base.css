@@ -110,8 +110,8 @@ a:hover {
   color: var(--color-text);
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-sm);
-  font-family: var(--font-mono);
   font-size: 0.8125rem;
+  font-weight: 500;
   text-decoration: none;
 }
 

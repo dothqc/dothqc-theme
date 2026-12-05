@@ -57,8 +57,7 @@
 
 .home-intro-tagline {
   margin: 0 0 0.6rem;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   color: var(--color-text-muted);
 }
 
@@ -76,8 +75,8 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem 1.125rem;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
 }
 
 .home-links a {
@@ -100,17 +99,16 @@
 
 .section-heading {
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
+  font-size: 0.72rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   color: var(--color-text-muted);
 }
 
 .section-more-link {
-  font-family: var(--font-mono);
   font-size: 0.8125rem;
+  font-weight: 500;
   color: var(--color-text-secondary);
   text-decoration: none;
 }
@@ -144,9 +142,8 @@
 
 .post-list-date {
   flex-shrink: 0;
-  width: 5.75rem;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  width: 5.5rem;
+  font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
   color: var(--color-text-muted);
 }
@@ -189,7 +186,6 @@
 }
 
 .post-list-reading-time {
-  font-family: var(--font-mono);
   font-size: 0.75rem;
   font-variant-numeric: tabular-nums;
   color: var(--color-text-muted);
@@ -220,10 +216,12 @@
   display: inline-flex;
   align-items: center;
   gap: 0.3rem;
-  padding: 0.08rem 0.42rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+  padding: 0.08rem 0.45rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   line-height: 1.45;
+  text-transform: lowercase;
   color: var(--color-text-secondary);
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
@@ -287,8 +285,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.3rem 0.65rem;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
   color: var(--color-text-muted);
 }
@@ -305,8 +302,9 @@
 .draft-badge {
   display: inline-block;
   padding: 0.05rem 0.4rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: lowercase;
   color: var(--color-accent);
   border: 1px solid var(--color-accent);
   border-radius: var(--radius-sm);
@@ -322,7 +320,6 @@
 
 .toc-summary {
   cursor: pointer;
-  font-family: var(--font-mono);
   font-size: 0.8125rem;
   font-weight: 600;
   color: var(--color-text-secondary);
@@ -355,11 +352,10 @@
 
 .toc-rail-title {
   margin: 0 0 0.625rem;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   color: var(--color-text-muted);
 }
 
@@ -421,7 +417,7 @@
 }
 
 .post-license a {
-  font-family: var(--font-mono);
+  font-weight: 500;
   color: var(--color-text-secondary);
 }
 
@@ -468,7 +464,6 @@
 }
 
 .post-nav-label {
-  font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--color-text-muted);
 }
@@ -502,9 +497,9 @@
   margin: 0 0 0.45rem;
   padding-bottom: 0.35rem;
   border-bottom: 1px solid var(--color-border);
-  font-family: var(--font-mono);
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 650;
+  letter-spacing: -0.015em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -529,8 +524,7 @@
 
 .archive-date {
   flex-shrink: 0;
-  width: 3.5rem;
-  font-family: var(--font-mono);
+  width: 3.1rem;
   font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
   color: var(--color-text-muted);
@@ -555,7 +549,6 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  font-family: var(--font-mono);
   font-size: 0.8125rem;
 }
 
@@ -591,8 +584,8 @@
 
 .not-found-code {
   margin: 0;
-  font-family: var(--font-mono);
   font-size: 0.875rem;
+  font-weight: 500;
   color: var(--color-text-muted);
 }
 
@@ -611,6 +604,6 @@
 .not-found-actions {
   display: flex;
   gap: 1rem;
-  font-family: var(--font-mono);
   font-size: 0.875rem;
+  font-weight: 500;
 }

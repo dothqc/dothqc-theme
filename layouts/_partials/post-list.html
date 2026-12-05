@@ -21,7 +21,7 @@
           {{- with .GetTerms "tags" }}
           <ul class="tag-list" aria-label="Tags">
             {{- range . }}
-            <li><a class="tag-pill" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a></li>
+            <li><a class="tag-pill" href="{{ .RelPermalink }}">#{{ .LinkTitle | lower }}</a></li>
             {{- end }}
           </ul>
           {{- end }}

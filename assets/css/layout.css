@@ -50,7 +50,6 @@
 }
 
 .brand-handle {
-  font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 400;
   color: var(--color-text-muted);
@@ -202,7 +201,6 @@
 
 .site-footer-license,
 .site-footer-credit {
-  font-family: var(--font-mono);
   font-size: 0.8125rem;
   color: var(--color-text-muted);
 }
@@ -224,7 +222,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 1rem;
-  font-family: var(--font-mono);
   font-size: 0.8125rem;
 }
 

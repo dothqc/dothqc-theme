@@ -6,7 +6,7 @@ Live demo: [luispernia.blog](https://luispernia.blog/)
 
 ## Features
 
-- **Minimal Technical Editorial Design** — crisp system sans-serif body, tabular monospace metadata, and compact vertical rhythm suited for long-form technical writing.
+- **Minimal Technical Editorial Design** — crisp system sans-serif typography, tabular metadata, and compact vertical rhythm suited for long-form technical writing.
 - **Dark & Light Palettes** — dark-first (`#080d1a` / `#5ca4ff`) with an ice-navy daylight companion (`#f6f9ff` / `#236fe9`), persisted in `localStorage` with zero-FOUC initialization.
 - **Native Chroma Syntax Highlighting** — dual-theme token stylesheets (`noClasses = false`), language header badge, and one-click copy-code button.
 - **Responsive Table of Contents** — collapsible inline `<details>` on smaller screens and a sticky right rail with `IntersectionObserver` scrollspy on wide screens (`>= 1280px`).

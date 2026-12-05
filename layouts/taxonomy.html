@@ -10,7 +10,7 @@
     {{- range .Data.Terms.ByCount }}
     <li>
       <a class="tag-pill" href="{{ .Page.RelPermalink }}">
-        <span>#{{ .Page.LinkTitle }}</span>
+        <span>#{{ .Page.LinkTitle | lower }}</span>
         <span class="tag-count">{{ .Count }}</span>
       </a>
     </li>
