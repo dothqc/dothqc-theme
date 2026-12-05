@@ -1,13 +1,13 @@
 # dothqc
 
-A minimal, technical editorial [Hugo](https://gohugo.io/) theme styled after the Omarchy `dothqc` palette. Built from scratch with zero CSS/JS frameworks, tight long-form typography, native dark/light syntax highlighting, opt-in KaTeX and Mermaid support, and an optional fluid ASCII side-margin background.
+A minimal, technical editorial [Hugo](https://gohugo.io/) theme built from scratch with zero CSS/JS frameworks, tight long-form typography, native dark/light syntax highlighting, opt-in KaTeX and Mermaid support, and an optional fluid ASCII side-margin background.
 
 Live demo: [luispernia.blog](https://luispernia.blog/)
 
 ## Features
 
 - **Minimal Technical Editorial Design** — crisp system sans-serif body, tabular monospace metadata, and compact vertical rhythm suited for long-form technical writing.
-- **Omarchy `dothqc` Dark & Light Palettes** — dark-first (`#080d1a` / `#5ca4ff`) with an ice-navy daylight companion (`#f6f9ff` / `#236fe9`), persisted in `localStorage` with zero-FOUC initialization.
+- **Dark & Light Palettes** — dark-first (`#080d1a` / `#5ca4ff`) with an ice-navy daylight companion (`#f6f9ff` / `#236fe9`), persisted in `localStorage` with zero-FOUC initialization.
 - **Native Chroma Syntax Highlighting** — dual-theme token stylesheets (`noClasses = false`), language header badge, and one-click copy-code button.
 - **Responsive Table of Contents** — collapsible inline `<details>` on smaller screens and a sticky right rail with `IntersectionObserver` scrollspy on wide screens (`>= 1280px`).
 - **Opt-In Math & Diagrams** — KaTeX (`math: true`) via Goldmark passthrough and Mermaid v11 (` ```mermaid ` or `mermaid: true`) with automatic light/dark re-rendering.
