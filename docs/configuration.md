@@ -55,6 +55,7 @@ theme = 'dothqc'
 | `showReadingTime` | bool | `true` | Display estimated reading time on post lists and articles. |
 | `showWordCount` | bool | `true` | Display word count in article metadata. |
 | `showTags` | bool | `true` | Display tag pills on post lists and article headers. |
+| `colorScheme` | string | `'auto'` | Color mode: `'auto'` (user toggle + system preference), `'light'` (light-only), or `'dark'` (dark-only). |
 | `showThemeCredit` | bool | `false` | Show a subtle `dothqc theme` link in the footer. |
 | `dateFormat` | string | `'2006-01-02'` | Go time layout string for dates. |
 | `math` | bool | `false` | Enable KaTeX globally (recommended to keep `false` and opt-in per post). |

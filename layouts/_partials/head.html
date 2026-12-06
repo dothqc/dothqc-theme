@@ -14,6 +14,7 @@
   {{- $description = .Summary | plainify | htmlUnescape | chomp -}}
 {{- end -}}
 
+{{- $colorScheme := site.Params.colorScheme | default "auto" -}}
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,8 +25,14 @@
   {{- end }}
   <link rel="canonical" href="{{ .Permalink }}">
   <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
+  {{- if eq $colorScheme "light" }}
+  <meta name="theme-color" content="#f6f9ff">
+  {{- else if eq $colorScheme "dark" }}
+  <meta name="theme-color" content="#080d1a">
+  {{- else }}
   <meta name="theme-color" content="#080d1a" media="(prefers-color-scheme: dark)">
   <meta name="theme-color" content="#f6f9ff" media="(prefers-color-scheme: light)">
+  {{- end }}
 
   {{- with .OutputFormats.Get "rss" }}
   <link rel="alternate" type="{{ .MediaType.Type }}" title="{{ site.Title }}" href="{{ .Permalink }}">
@@ -40,6 +47,7 @@
   <meta name="twitter:title" content="{{ $title }}">
   <meta name="twitter:description" content="{{ $description }}">
 
+  {{- if eq $colorScheme "auto" }}
   <script>
     (function () {
       var theme = 'dark';
@@ -58,6 +66,7 @@
       document.documentElement.dataset.theme = theme;
     })();
   </script>
+  {{- end }}
 
   {{- $styles := slice
     (resources.Get "css/tokens.css")

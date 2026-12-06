@@ -20,6 +20,7 @@
         {{- end }}
       </ul>
 
+      {{- if eq (site.Params.colorScheme | default "auto") "auto" }}
       <button
         id="theme-toggle"
         class="theme-toggle"
@@ -43,6 +44,7 @@
           <path d="m19.07 4.93-1.41 1.41"></path>
         </svg>
       </button>
+      {{- end }}
     </nav>
   </div>
 </header>
