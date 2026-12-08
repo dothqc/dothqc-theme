@@ -2,8 +2,8 @@
   <div class="container site-header-inner">
     <a class="site-brand" href="{{ site.Home.RelPermalink }}">
       <span class="brand-name">{{ site.Title }}</span>
-      {{- with site.Params.handle }}
-      <span class="brand-handle">@{{ . }}</span>
+      {{- if and site.Params.showHeaderHandle site.Params.handle }}
+      <span class="brand-handle">@{{ site.Params.handle }}</span>
       {{- end }}
     </a>
 

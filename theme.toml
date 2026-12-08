@@ -1,7 +1,7 @@
 name = 'dothqc'
 license = 'MIT'
 licenselink = 'https://github.com/dothqc/dothqc-theme/blob/main/LICENSE'
-description = 'A minimal technical editorial Hugo theme with dark and light palettes, fluid ASCII side-margin art, KaTeX, and Mermaid.'
+description = 'A minimal literary-technical editorial Hugo theme with self-hosted variable serif and monospace typography, warm paper and obsidian palettes, KaTeX, Mermaid, and optional ASCII side-margin art.'
 homepage = 'https://github.com/dothqc/dothqc-theme'
 demosite = 'https://luispernia.blog/'
 min_version = '0.146.0'

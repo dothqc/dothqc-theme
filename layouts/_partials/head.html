@@ -25,13 +25,14 @@
   {{- end }}
   <link rel="canonical" href="{{ .Permalink }}">
   <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
+  <link rel="preload" href="{{ "fonts/source-serif-4-latin-opsz-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
   {{- if eq $colorScheme "light" }}
-  <meta name="theme-color" content="#f6f9ff">
+  <meta name="theme-color" content="#faf8f5">
   {{- else if eq $colorScheme "dark" }}
-  <meta name="theme-color" content="#080d1a">
+  <meta name="theme-color" content="#141312">
   {{- else }}
-  <meta name="theme-color" content="#080d1a" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#f6f9ff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141312" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)">
   {{- end }}
 
   {{- with .OutputFormats.Get "rss" }}

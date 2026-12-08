@@ -9,11 +9,11 @@ math: false
 mermaid: false
 ---
 
-Technical writing demands clarity over decoration. `dothqc` uses a compact `0.9375rem` body scale with a `48rem` measure so dense articles stay scannable without excessive vertical scrolling.
+Long-form essays and technical writing demand clarity over decoration. `dothqc` uses a comfortable `1.15625rem` self-hosted variable `Source Serif 4` body scale with a `42.5rem` single-column measure so essays and dense technical articles remain a pleasure to read.
 
 ## Headings and Anchors
 
-Hover any heading from `h2` through `h6` to reveal its clickable `#` anchor link. On desktop viewports (`>= 1280px`), the Table of Contents stays pinned to the right rail with live scrollspy highlighting; on narrower viewports, it collapses neatly above the article body.
+Hover any heading from `h2` through `h6` to reveal its clickable `§` anchor link. When a post opts into a Table of Contents via `toc: true`, a quiet borderless outline renders above the prose body without cluttering the reading margins.
 
 ### Lists and Callouts
 
@@ -36,8 +36,8 @@ Tables render cleanly with monospace uppercase headers and horizontal overflow p
 
 | Token | Dark Value | Light Value | Role |
 | :--- | :--- | :--- | :--- |
-| `--color-bg` | `#080d1a` | `#f6f9ff` | Primary canvas |
-| `--color-code-bg` | `#050912` | `#eef4fd` | Code block surface |
-| `--color-accent` | `#5ca4ff` | `#236fe9` | Links & active indicators |
+| `--color-bg` | `#141312` | `#faf8f5` | Primary canvas |
+| `--color-code-bg` | `#191816` | `#f4f0ea` | Code block surface |
+| `--color-accent` | `#8ab0d6` | `#2b4c6f` | Links & hover accents |
 
 [^1]: All theme tokens live in `assets/css/tokens.css` and switch instantaneously via `[data-theme]`.

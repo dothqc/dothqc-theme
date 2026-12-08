@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{- $ascii := site.Params.asciiBg -}}
-{{- $asciiEnabled := true -}}
+{{- $asciiEnabled := false -}}
 {{- if and $ascii (isset $ascii "enable") -}}
   {{- $asciiEnabled = $ascii.enable -}}
 {{- end -}}

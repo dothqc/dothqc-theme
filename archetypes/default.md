@@ -4,7 +4,7 @@ date: {{ .Date }}
 draft: true
 summary: ""
 tags: []
-toc: true
+toc: false
 math: false
 mermaid: false
 ---

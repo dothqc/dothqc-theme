@@ -14,9 +14,9 @@ Copy `assets/css/tokens.css` from the theme into your site's `assets/css/tokens.
 ```css
 :root,
 [data-theme="dark"] {
-  --content-width: 48rem;
-  --color-bg: #080d1a;
-  --color-accent: #5ca4ff;
+  --content-width: 42.5rem;
+  --color-bg: #141312;
+  --color-accent: #8ab0d6;
 }
 ```
 

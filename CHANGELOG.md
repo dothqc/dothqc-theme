@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2026-12-08
+
+### Added
+- Self-hosted SIL OFL 1.1 variable `Source Serif 4` (`opsz` + italics) and `JetBrains Mono` WOFF2 fonts in `static/fonts/` with `<link rel="preload">` in `head.html`.
+- `showHeaderHandle` parameter (default `false`) to keep the masthead minimal by default while preserving `handle` for `<title>` metadata.
+
+### Changed
+- Warm Paper & Ink (`#faf8f5` / `#22201d` / `#2b4c6f`) and Warm Obsidian & Parchment (`#141312` / `#e6e1d8` / `#8ab0d6`) palettes across CSS design tokens, Chroma syntax highlighting, Mermaid diagrams, ASCII side-margin canvas, and SVG favicon.
+- Literary-technical reading typography: `1.15625rem` (`18.5px`) variable serif prose with `1.74` line-height, `42.5rem` single-column measure, static borderless masthead, hover-revealed copy button on single-surface code blocks, `§` heading anchors, and quiet borderless `.toc-outline`.
+- `toc` and `asciiBg.enable` now default to `false` (opt-in per post or site configuration).
+
+### Removed
+- Sticky frosted-glass header bar, wide-screen right-rail TOC sidebar (`.toc-rail`) and scrollspy observer, boxed `<details>` inline TOC (`.toc-box`), `.code-block-header` toolbar, and horizontal divider borders on headings and post lists.
+
 ## [0.4.0] - 2026-12-06
 
 ### Added

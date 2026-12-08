@@ -229,17 +229,17 @@
           if (!isLight) {
             const alpha = clamp((0.36 + 0.56 * Math.pow(shade, 0.85) + rimBoost) * sideMask, 0, 0.95);
             if (shade < 0.5) {
-              color = rgbaStr(24, 41, 82, 46, 104, 217, shade * 2, alpha);
+              color = rgbaStr(66, 61, 55, 138, 176, 214, shade * 2, alpha);
             } else {
-              color = rgbaStr(46, 104, 217, 178, 216, 252, (shade - 0.5) * 2, alpha);
+              color = rgbaStr(138, 176, 214, 230, 225, 216, (shade - 0.5) * 2, alpha);
             }
             if (shade > 0.48) targetFont = boldFont;
           } else {
             const alpha = clamp((0.82 - 0.36 * shade + rimBoost) * sideMask, 0, 0.86);
             if (shade < 0.5) {
-              color = rgbaStr(11, 19, 38, 35, 111, 233, shade * 2, alpha);
+              color = rgbaStr(34, 32, 29, 43, 76, 111, shade * 2, alpha);
             } else {
-              color = rgbaStr(35, 111, 233, 125, 184, 255, (shade - 0.5) * 2, alpha);
+              color = rgbaStr(43, 76, 111, 133, 126, 116, (shade - 0.5) * 2, alpha);
             }
             if (shade < 0.38 || dist / IMG_R > 0.91) targetFont = boldFont;
           }
@@ -259,10 +259,10 @@
             ch = SHADOW_RAMP[sIdx];
             if (!isLight) {
               const alpha = clamp(lerp(0.18, 0.40, depth) * sideMask * shadowAlphaScale, 0, 0.48);
-              color = 'rgba(92,164,255,' + alpha.toFixed(3) + ')';
+              color = 'rgba(138,176,214,' + alpha.toFixed(3) + ')';
             } else {
               const alpha = clamp(lerp(0.15, 0.32, depth) * sideMask * shadowAlphaScale, 0, 0.40);
-              color = 'rgba(11,19,38,' + alpha.toFixed(3) + ')';
+              color = 'rgba(34,32,29,' + alpha.toFixed(3) + ')';
             }
           } else {
             // 2-octave domain-warped fluid current across left & right side margins
@@ -290,10 +290,10 @@
 
             if (!isLight) {
               const alpha = clamp(lerp(0.09, 0.30, field) * sideMask, 0, 0.36);
-              color = rgbaStr(37, 77, 143, 92, 164, 255, field, alpha);
+              color = rgbaStr(66, 61, 55, 138, 176, 214, field, alpha);
             } else {
               const alpha = clamp(lerp(0.24, 0.09, field) * sideMask, 0, 0.28);
-              color = rgbaStr(35, 111, 233, 103, 126, 168, field, alpha);
+              color = rgbaStr(43, 76, 111, 133, 126, 116, field, alpha);
             }
           }
         }

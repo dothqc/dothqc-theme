@@ -46,12 +46,13 @@ theme = 'dothqc'
 | Key | Type | Default | Description |
 | :--- | :--- | :--- | :--- |
 | `author` | string | `site.Title` | Author name used in meta tags, footer copyright, and RSS `<author>`. |
-| `handle` | string | `""` | Optional handle displayed as `@handle` next to the header brand and in the home `<title>`. |
+| `handle` | string | `""` | Optional handle used in the home `<title>` and, when `showHeaderHandle` is `true`, next to the header brand. |
+| `showHeaderHandle` | bool | `false` | Display `@handle` next to the header brand. |
 | `tagline` | string | `""` | Monospace subtitle displayed under the homepage `<h1>`. |
 | `description` | string | `site.Title` | Fallback meta description when a page has no summary or description. |
 | `mainSections` | array | `['posts']` | Sections included in homepage recent posts, archive, and home RSS feed. |
 | `recentPostsCount` | int | `8` | Maximum number of recent posts shown on the homepage. |
-| `toc` | bool | `true` | Global default for Table of Contents display on posts/pages. |
+| `toc` | bool | `false` | Global default for Table of Contents display on posts/pages (opt-in per post with `toc: true`). |
 | `showReadingTime` | bool | `true` | Display estimated reading time on post lists and articles. |
 | `showWordCount` | bool | `true` | Display word count in article metadata. |
 | `showTags` | bool | `true` | Display tag pills on post lists and article headers. |
@@ -88,7 +89,7 @@ Place an image (e.g., `assets/dothq.jpeg`) in your site's `assets/` directory to
 
 ```toml
   [params.asciiBg]
-    enable = true
+    enable = false
     image = 'dothq.jpeg'
     word = 'dothqc'
     cx = 0.5115
@@ -96,7 +97,7 @@ Place an image (e.g., `assets/dothq.jpeg`) in your site's `assets/` directory to
     radius = 0.292
 ```
 
-Set `enable = false` (or omit the image) to disable the canvas completely.
+Disabled by default; set `enable = true` (with a valid image) to enable the canvas.
 
 ## Markup, Chroma & Goldmark Passthrough
 

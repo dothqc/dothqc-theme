@@ -4,8 +4,7 @@
 
 Every color, measure, and font stack lives in `assets/css/tokens.css`:
 
-- `--content-width`: reading column width (default `48rem`)
-- `--header-height`: sticky header height (default `3.25rem`)
+- `--content-width`: reading column width (default `42.5rem`)
 - `--color-bg`, `--color-surface`, `--color-surface-elevated`, `--color-code-bg`
 - `--color-border`, `--color-border-strong`
 - `--color-text`, `--color-text-bright`, `--color-text-secondary`, `--color-text-muted`

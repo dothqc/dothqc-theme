@@ -12,16 +12,17 @@ Configure `dothqc` in your site's `hugo.toml`.
 | Key | Default | Purpose |
 | :--- | :--- | :--- |
 | `author` | `site.Title` | Author in meta tags, footer copyright, and RSS |
-| `handle` | `""` | Optional `@handle` shown next to header brand |
+| `handle` | `""` | Optional handle used in home `<title>` and header when `showHeaderHandle` is `true` |
+| `showHeaderHandle` | `false` | Display `@handle` next to the header brand |
 | `tagline` | `""` | Monospace subtitle on the homepage |
 | `mainSections` | `['posts']` | Sections shown in recent posts, archive, and RSS |
 | `recentPostsCount` | `8` | Number of posts on the homepage |
-| `toc` | `true` | Default Table of Contents visibility |
+| `toc` | `false` | Default Table of Contents visibility (opt-in per post with `toc: true`) |
 | `showThemeCredit` | `false` | Show subtle `dothqc theme` link in the footer |
 
 ## Fluid ASCII Background
 
-Enable or customize the side-margin ASCII renderer under `[params.asciiBg]`:
+Enable or customize the side-margin ASCII renderer under `[params.asciiBg]` (disabled by default; set `enable = true` to opt in):
 
 ```toml
 [params.asciiBg]

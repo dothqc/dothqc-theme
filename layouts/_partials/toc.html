@@ -1,23 +1,15 @@
-{{- $page := .page -}}
-{{- $variant := .variant | default "inline" -}}
-{{- $showToc := and (ne $page.Params.toc false) (or $page.Params.toc (ne site.Params.toc false)) (in $page.TableOfContents "<li>") -}}
+{{- $page := . -}}
+{{- if reflect.IsMap . -}}
+  {{- $page = .page -}}
+{{- end -}}
+{{- $siteToc := eq site.Params.toc true -}}
+{{- $showToc := and (ne $page.Params.toc false) (or (eq $page.Params.toc true) $siteToc) (in $page.TableOfContents "<li>") -}}
 
 {{- if $showToc -}}
-  {{- if eq $variant "rail" -}}
-  <aside class="toc-rail" aria-label="Table of contents">
-    <p class="toc-rail-title">On this page</p>
-    <div class="toc-nav">
-      {{ $page.TableOfContents }}
-    </div>
-  </aside>
-  {{- else -}}
-  <div class="toc-inline">
-    <details class="toc-box">
-      <summary class="toc-summary">Table of contents</summary>
-      <div class="toc-nav">
-        {{ $page.TableOfContents }}
-      </div>
-    </details>
+<nav class="toc-outline" aria-label="Table of contents">
+  <p class="toc-title">Contents</p>
+  <div class="toc-nav">
+    {{ $page.TableOfContents }}
   </div>
-  {{- end -}}
+</nav>
 {{- end -}}

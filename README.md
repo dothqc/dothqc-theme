@@ -1,15 +1,15 @@
 # dothqc
 
-A minimal, technical editorial [Hugo](https://gohugo.io/) theme built from scratch with zero CSS/JS frameworks, tight long-form typography, native dark/light syntax highlighting, opt-in KaTeX and Mermaid support, and an optional fluid ASCII side-margin background.
+A minimal, literary-technical editorial [Hugo](https://gohugo.io/) theme built from scratch with zero CSS/JS frameworks, self-hosted variable serif & monospace typography, warm paper/obsidian syntax highlighting, opt-in KaTeX and Mermaid support, and an optional fluid ASCII side-margin background.
 
 Live demo: [luispernia.blog](https://luispernia.blog/)
 
 ## Features
 
-- **Minimal Technical Editorial Design** — crisp system sans-serif typography, tabular metadata, and compact vertical rhythm suited for long-form technical writing.
-- **Dark & Light Palettes** — dark-first (`#080d1a` / `#5ca4ff`) with an ice-navy daylight companion (`#f6f9ff` / `#236fe9`), persisted in `localStorage` with zero-FOUC initialization.
-- **Native Chroma Syntax Highlighting** — dual-theme token stylesheets (`noClasses = false`), language header badge, and one-click copy-code button.
-- **Responsive Table of Contents** — collapsible inline `<details>` on smaller screens and a sticky right rail with `IntersectionObserver` scrollspy on wide screens (`>= 1280px`).
+- **Minimal Literary-Technical Editorial Design** — self-hosted variable Source Serif 4 prose paired with JetBrains Mono metadata and code, generous whitespace, and a focused single-column reading measure.
+- **Warm Paper & Ink / Warm Obsidian Palettes** — warm paper daylight (`#faf8f5` / `#2b4c6f`) and warm obsidian dark mode (`#141312` / `#8ab0d6`), persisted in `localStorage` with zero-FOUC initialization.
+- **Native Chroma Syntax Highlighting** — dual-theme warm token stylesheets (`noClasses = false`), subtle language indicator, and hover-revealed copy-code button.
+- **Opt-In Outline Table of Contents** — off by default; when enabled via `toc: true`, renders a quiet borderless outline above the prose.
 - **Opt-In Math & Diagrams** — KaTeX (`math: true`) via Goldmark passthrough and Mermaid v11 (` ```mermaid ` or `mermaid: true`) with automatic light/dark re-rendering.
 - **Fluid ASCII Side-Margin Background** — optional canvas renderer (`[params.asciiBg]`) that turns a reference image into a drifting `dothqc` ASCII sphere and diagonal fluid current in the outer margins.
 - **Modern Hugo Layouts** — uses Hugo `v0.146.0+` top-level layout conventions (`layouts/*.html`, `layouts/_partials/`, `layouts/_markup/`), RSS 2.0 feed, yearly archive, tags index, and 404 page.
@@ -82,7 +82,7 @@ theme = 'dothqc'
   description = 'Personal technical blog.'
   mainSections = ['posts']
   recentPostsCount = 8
-  toc = true
+  toc = false
   showReadingTime = true
   showWordCount = true
   showThemeCredit = true
@@ -93,7 +93,7 @@ theme = 'dothqc'
     rss = true
 
   [params.asciiBg]
-    enable = true
+    enable = false
     image = 'dothq.jpeg'
     word = 'dothqc'
 ```

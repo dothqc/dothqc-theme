@@ -1,54 +1,119 @@
 /* ==========================================================================
    dothqc design tokens
+   Self-hosted variable fonts:
+   - Source Serif 4 © Adobe (SIL OFL 1.1)
+   - JetBrains Mono © JetBrains (SIL OFL 1.1)
    ========================================================================== */
+
+/* source-serif-4-latin-ext-opsz-normal */
+@font-face {
+  font-family: "Source Serif 4 Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 900;
+  src:
+    url("../fonts/source-serif-4-latin-ext-opsz-normal.woff2") format("woff2-variations"),
+    url("../fonts/source-serif-4-latin-ext-opsz-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* source-serif-4-latin-opsz-normal */
+@font-face {
+  font-family: "Source Serif 4 Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 900;
+  src:
+    url("../fonts/source-serif-4-latin-opsz-normal.woff2") format("woff2-variations"),
+    url("../fonts/source-serif-4-latin-opsz-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* source-serif-4-latin-ext-opsz-italic */
+@font-face {
+  font-family: "Source Serif 4 Variable";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 200 900;
+  src:
+    url("../fonts/source-serif-4-latin-ext-opsz-italic.woff2") format("woff2-variations"),
+    url("../fonts/source-serif-4-latin-ext-opsz-italic.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+/* source-serif-4-latin-opsz-italic */
+@font-face {
+  font-family: "Source Serif 4 Variable";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 200 900;
+  src:
+    url("../fonts/source-serif-4-latin-opsz-italic.woff2") format("woff2-variations"),
+    url("../fonts/source-serif-4-latin-opsz-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* jetbrains-mono-latin-wght-normal */
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src:
+    url("../fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2-variations"),
+    url("../fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
 
 :root,
 [data-theme="dark"] {
+  --font-serif: "Source Serif 4 Variable", "Source Serif 4", "Iowan Old Style", "Charter", "Bitstream Charter", "Sitka Text", Cambria, Georgia, "Noto Serif", serif;
   --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  --content-width: 48rem;
-  --header-height: 3.25rem;
-  --radius-sm: 4px;
-  --radius-md: 6px;
+  --content-width: 42.5rem;
+  --radius-sm: 3px;
+  --radius-md: 4px;
 
-  --color-bg: #080d1a;
-  --color-surface: #0d1528;
-  --color-surface-elevated: #131d36;
-  --color-code-bg: #050912;
-  --color-border: #192848;
-  --color-border-strong: #254d8f;
-  --color-text: #e8f1ff;
-  --color-text-bright: #f2f7ff;
-  --color-text-secondary: #96aed6;
-  --color-text-muted: #677ea8;
-  --color-accent: #5ca4ff;
-  --color-accent-hover: #8ec2ff;
-  --color-accent-subtle: rgba(92, 164, 255, 0.14);
-  --color-code-inline-bg: #131d36;
-  --color-selection: #1d3b72;
-  --color-selection-text: #ffffff;
+  /* Warm Obsidian & Parchment */
+  --color-bg: #141312;
+  --color-surface: #1c1a18;
+  --color-surface-elevated: #24221f;
+  --color-code-bg: #191816;
+  --color-code-inline-bg: #22201d;
+  --color-border: #2a2723;
+  --color-border-strong: #423d37;
+  --color-text: #e6e1d8;
+  --color-text-bright: #f4f0e8;
+  --color-text-secondary: #a8a095;
+  --color-text-muted: #7a736a;
+  --color-accent: #8ab0d6;
+  --color-accent-hover: #adc9e6;
+  --color-accent-subtle: rgba(138, 176, 214, 0.12);
+  --color-selection: rgba(138, 176, 214, 0.22);
+  --color-selection-text: #f4f0e8;
 
   color-scheme: dark;
 }
 
 [data-theme="light"] {
-  --color-bg: #f6f9ff;
-  --color-surface: #ecf2fc;
-  --color-surface-elevated: #e1ebfa;
-  --color-code-bg: #eef4fd;
-  --color-border: #d0def5;
-  --color-border-strong: #9bb8e6;
-  --color-text: #0b1326;
-  --color-text-bright: #050912;
-  --color-text-secondary: #32476b;
-  --color-text-muted: #566d96;
-  --color-accent: #236fe9;
-  --color-accent-hover: #1754bd;
-  --color-accent-subtle: rgba(35, 111, 233, 0.10);
-  --color-code-inline-bg: #e7effc;
-  --color-selection: rgba(35, 111, 233, 0.18);
-  --color-selection-text: #050912;
+  /* Warm Paper & Ink */
+  --color-bg: #faf8f5;
+  --color-surface: #f3efe9;
+  --color-surface-elevated: #ebe5dc;
+  --color-code-bg: #f4f0ea;
+  --color-code-inline-bg: #f0ebe3;
+  --color-border: #e6dfd5;
+  --color-border-strong: #cfc5b7;
+  --color-text: #22201d;
+  --color-text-bright: #141210;
+  --color-text-secondary: #57524b;
+  --color-text-muted: #857e74;
+  --color-accent: #2b4c6f;
+  --color-accent-hover: #1b344f;
+  --color-accent-subtle: rgba(43, 76, 111, 0.08);
+  --color-selection: rgba(43, 76, 111, 0.16);
+  --color-selection-text: #141210;
 
   color-scheme: light;
 }

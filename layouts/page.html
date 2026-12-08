@@ -1,9 +1,10 @@
 {{ define "main" }}
 {{- $mainSections := site.Params.mainSections | default (slice "posts") -}}
 {{- $isPost := in $mainSections .Section -}}
-{{- $hasToc := and (ne .Params.toc false) (or .Params.toc (ne site.Params.toc false)) (in .TableOfContents "<li>") -}}
+{{- $siteToc := eq site.Params.toc true -}}
+{{- $hasToc := and (ne .Params.toc false) (or (eq .Params.toc true) $siteToc) (in .TableOfContents "<li>") -}}
 
-<div class="article-layout{{ if $hasToc }} has-toc{{ end }}">
+<div class="article-layout">
   <article class="article-column">
     <header class="article-header">
       <h1 class="article-title">{{ .Title }}</h1>
@@ -26,7 +27,7 @@
     </header>
 
     {{- if $hasToc }}
-      {{- partial "toc.html" (dict "page" . "variant" "inline") -}}
+      {{- partial "toc.html" . -}}
     {{- end }}
 
     <div class="prose">
@@ -64,9 +65,5 @@
     </nav>
     {{- end }}
   </article>
-
-  {{- if $hasToc }}
-    {{- partial "toc.html" (dict "page" . "variant" "rail") -}}
-  {{- end }}
 </div>
 {{ end }}
